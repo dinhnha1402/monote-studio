@@ -104,7 +104,7 @@ section{position:relative}
 .statement p.big .w.on{color:var(--ink)}
 .stats{margin-top:clamp(60px,9vw,120px);display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
 .stats div{padding:22px 20px 0 0}
-.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.6vw,86px);line-height:1}
+.stats b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.6vw,86px);line-height:1;font-variant-numeric:lining-nums}
 .stats b sup{font-size:.4em;vertical-align:top;margin-left:2px}
 
 /* ---------- marquee ---------- */
@@ -311,6 +311,7 @@ section{position:relative}
   *{animation:none!important;transition:none!important}
   .rv,.ri img{opacity:1;transform:none}
   .ri::after{display:none}
+  .marquee .t{animation:mq 80s linear infinite!important}
 }
 </style>
 </head>
