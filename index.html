@@ -127,7 +127,8 @@ section{position:relative}
 .card .cap .m{color:var(--mute);font-size:13px;margin-top:4px}
 .card .arrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:.0;transform:translateX(-8px);transition:.5s var(--ease)}
 .card:hover .arrow{opacity:1;transform:none}
-.c-a{grid-column:1/-1;--ar:21/9}
+.c-a{grid-column:1/-1;--ar:16/9}
+.c-a img{object-position:50% 25%}
 .c-b{grid-column:1/8;--ar:4/3}
 .c-c{grid-column:9/-1;--ar:4/5;margin-top:clamp(40px,10vw,160px)}
 .c-d{grid-column:1/6;--ar:4/5}
@@ -142,7 +143,7 @@ section{position:relative}
 .filters button.on{color:var(--ink)}
 .filters button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transition:transform .45s var(--ease)}
 .filters button.on::after{transform:scaleX(1)}
-.ihead,.irow{display:grid;grid-template-columns:56px 2.3fr 1fr 1.3fr .7fr 40px;gap:16px;align-items:center}
+.ihead,.irow{display:grid;grid-template-columns:56px 3fr 1fr 40px;gap:16px;align-items:center}
 .ihead{padding:10px 0;border-bottom:1px solid var(--ink);color:var(--mute)}
 .irow{padding:20px 0;border-bottom:1px solid var(--line);cursor:pointer;position:relative;transition:padding .5s var(--ease),color .3s}
 .irow .nm{font-family:var(--serif);font-size:clamp(20px,2.1vw,30px);font-weight:400;line-height:1.15}
@@ -391,7 +392,7 @@ section{position:relative}
 <section class="works" id="works">
   <div class="sh rv">
     <h2 data-en="Selected <em>works</em>">Dự án <em>tiêu biểu</em></h2>
-    <div class="side label muted"><span class="hide-s">2020 — 2026</span><span>(05)</span></div>
+    <div class="side label muted"><span class="hide-s">2020 — 2026</span><span>(06)</span></div>
   </div>
   <div class="mosaic" id="mosaic"></div>
 </section>
@@ -426,7 +427,7 @@ section{position:relative}
     <div class="side label muted"><span id="icount"></span></div>
   </div>
   <div class="filters rv" id="filters"></div>
-  <div class="ihead label rv"><span>No.</span><span data-en="Project">Dự án</span><span data-en="Type">Loại hình</span><span data-en="Location">Địa điểm</span><span data-en="Area">Diện tích</span><span></span></div>
+  <div class="ihead label rv"><span>No.</span><span data-en="Project">Dự án</span><span data-en="Type">Loại hình</span><span></span></div>
   <div class="list" id="list"></div>
 </section>
 <div id="peek"><img alt=""><img alt=""></div>
@@ -453,7 +454,7 @@ section{position:relative}
 <section class="viz" id="viz">
   <div class="sh rv">
     <h2 data-en="Architectural <em>visualization</em>">Diễn họa <em>kiến trúc</em></h2>
-    <div class="side label muted"><span class="hide-s" data-en="Domestic & international">Trong & ngoài nước</span><span>(57)</span></div>
+    <div class="side label muted"><span class="hide-s" data-en="Domestic & international">Trong & ngoài nước</span><span>(46)</span></div>
   </div>
   <div class="intro rv" style="margin-bottom:clamp(30px,4vw,56px)">
     <p class="label muted" data-en="(Our team's projects)">(Dự án của đội ngũ)</p>
@@ -525,6 +526,7 @@ section{position:relative}
 <script>
 /* ================= DATA ================= */
 const F = (page, idx=[0,1,2,3]) => idx.map(i => `assets/img/fnb/p${page}-${i}.webp`);
+const P = (id, n) => Array.from({length:n},(_,i)=>`assets/img/proj/${id}-${i+1}.webp`);
 const A = list => list.map(n => `assets/img/arch/${n}.webp`);
 const SCOPE = {
   facade:{vi:'Concept mặt tiền 3D · Concept không gian ngoài trời 3D · Hồ sơ trình bày · Giám sát tác giả', en:'Façade concept 3D · Outdoor space concept 3D · Presentation · Author supervision'},
@@ -532,35 +534,38 @@ const SCOPE = {
   full:{vi:'Khảo sát hiện trạng · Phân khu chức năng · Concept · Diễn họa 3D', en:'Site survey · Zoning · Concept · 3D visualization'}
 };
 const CAT = {
-  restaurant:{vi:'Nhà hàng',en:'Restaurant'}, cafe:{vi:'Cà phê',en:'Café'}, beer:{vi:'Beer garden',en:'Beer garden'},
-  housing:{vi:'Nhà ở',en:'Residential'}, arch:{vi:'Kiến trúc',en:'Architecture'}
+  highrise:{vi:'Cao tầng',en:'High-rise'}, office:{vi:'Văn phòng',en:'Office'}, hotel:{vi:'Khách sạn',en:'Hotel'},
+  interior:{vi:'Nội thất',en:'Interior'}, housing:{vi:'Nhà ở',en:'Residential'}
 };
 const PROJECTS = [
-  {id:'arashiyama2', cat:'restaurant', name:'Arashiyama Japanese Restaurant', loc:'Kiên Giang', area:'2.000', scope:'facade', imgs:F('06',[3,1,2])},
-  {id:'laubo', cat:'restaurant', name:'Lẩu Bò Nhà Gỗ', loc:'Quận 7 & Bình Tân, TP.HCM', area:'400 – 500', scope:'facade', imgs:F('08',[0])},
-  {id:'minhtam', cat:'restaurant', name:'Minh Tâm Restaurant', loc:'Kiên Giang', area:'850', scope:'facade', imgs:F('09',[1,3,2,0])},
-  {id:'mako', cat:'restaurant', name:'Mako Japanese Restaurant', loc:'Bình Tân, TP.HCM', area:'650', scope:'facade', imgs:F('10',[0])},
+  {id:'binhtan', cat:'highrise', name:'Chung cư cao tầng Bình Tân', loc:'', area:'', imgs:P('binhtan',1)},
+  {id:'longhai', cat:'highrise', name:'Căn hộ dịch vụ Long Hải', loc:'', area:'', imgs:P('longhai',1)},
+  {id:'phohien', cat:'highrise', name:'Chung cư Phố Hiến', loc:'', area:'', imgs:P('phohien',2)},
+  {id:'diamond', cat:'highrise', name:'The Diamond BLVGravia', loc:'', area:'', imgs:P('diamond',1)},
+  {id:'cmt8', cat:'office', name:'Văn phòng 241 Cách Mạng Tháng 8', loc:'', area:'', imgs:P('cmt8',1)},
+  {id:'caothang', cat:'office', name:'Văn phòng 61 Cao Thắng', loc:'', area:'', imgs:P('caothang',1)},
+  {id:'trungminh', cat:'hotel', name:'Trung Minh Luxury Hotel', loc:'', area:'', imgs:P('trungminh',1)},
+  {id:'mockup', cat:'interior', name:'Biệt thự mẫu Trung Minh', loc:'', area:'', imgs:P('mockup',4)},
+  {id:'ven', cat:'interior', name:'VEN Serviced Apartment, Phú Quốc', loc:'', area:'', imgs:P('ven',1)},
+  {id:'namcao', cat:'interior', name:'Nam Cao Sales Gallery', loc:'', area:'', imgs:P('namcao',1)},
   {id:'bean', cat:'housing', name:'Bean Garden — Nhà ở', loc:'Hòn Đất, Kiên Giang', area:'', scope:'full',
    desc:{vi:'Không gian sống của gia chủ trong dự án Bean Garden: phòng sinh hoạt, phòng ngủ và phòng tắm với gỗ trầm, tường sáng và ánh sáng hắt ấm.',
          en:'The owner’s living quarters within the Bean Garden project: living room, bedroom and bathroom in dark timber, pale walls and warm indirect light.'},
    imgs:A(['p29-1','p28-0','p28-1','p29-0','p29-2'])},
   {id:'villa', cat:'housing', name:'Villa Trần Ngọc Diện, Thảo Điền', loc:'Thảo Điền, TP.HCM', area:'56', scope:'dir',
    desc:{vi:'Bếp, phòng ăn và phòng ngủ cho một biệt thự ở Thảo Điền — tông gỗ sáng, gạch hoa và mái vòm mềm mại.',en:'Kitchen, dining room and bedroom for a Thao Dien villa — light timber, patterned tiles and soft arches.'},
-   imgs:[...F('26',[1,0,2]),...F('25'),...F('27',[2,1,3])]},
-  {id:'nhavuon', cat:'arch', name:'Nhà vườn Quảng Ngãi', loc:'Quảng Ngãi', area:'', scope:'full',
-   desc:{vi:'Nhà vườn nghỉ dưỡng để gia chủ về thăm gia đình, vừa nghỉ ngơi vừa tiếp khách. Concept giản dị, hiện đại, gần gũi thiên nhiên — cảm hứng từ kiến trúc Nhật Bản, hòa cùng ngôi nhà hiện hữu.',
-         en:'A garden retreat for the owners’ visits home — a place to rest and to host. A simple, modern concept close to nature, inspired by Japanese architecture and in tune with the existing house.'},
-   imgs:A(['nv-op1','nv-op3'])}
+   imgs:[...F('26',[1,0,2]),...F('25'),...F('27',[2,1,3])]}
 ];
 const FEATURED = [
-  {id:'minhtam', cls:'c-a', cover:'assets/img/fnb/p09-1.webp'},
-  {id:'arashiyama2', cls:'c-b', cover:'assets/img/fnb/p06-3.webp'},
-  {id:'bean', cls:'c-c', cover:'assets/img/arch/p29-1.webp'},
-  {id:'villa', cls:'c-d', cover:'assets/img/fnb/p26-1.webp'},
-  {id:'mako', cls:'c-e', cover:'assets/img/fnb/p10-0.webp'}
+  {id:'binhtan', cls:'c-a', cover:'assets/img/proj/binhtan-1.webp'},
+  {id:'longhai', cls:'c-b', cover:'assets/img/proj/longhai-1.webp'},
+  {id:'phohien', cls:'c-c', cover:'assets/img/proj/phohien-1.webp'},
+  {id:'mockup', cls:'c-d', cover:'assets/img/proj/mockup-1.webp'},
+  {id:'diamond', cls:'c-e', cover:'assets/img/proj/diamond-1.webp'},
+  {id:'trungminh', cls:'c-f', cover:'assets/img/proj/trungminh-1.webp'}
 ];
 const INTERIOR = Array.from({length:15},(_,i)=>i+1).filter(n=>n!==2).map(n=>`assets/img/interior/in-${String(n).padStart(2,'0')}.webp`);
-const VIZ = Array.from({length:63},(_,i)=>i+1).filter(n=>![6,11,26,39,47,60].includes(n)).map(n=>{
+const VIZ = [63,61,2,28,12,55,58,19,23,32,25,56,51,5,1,52,59,49,18,62,4,54,16,22,15,7,29,44,50,41,36,30,33,46,10,45,31,14,3,20,21,43,17,42,38,40].map(n=>{
   const s=String(n).padStart(2,'0'); return `assets/img/team/tm-${s}.${[36,41,42,54].includes(n)?'jpg':'webp'}`;});
 const SERVICES = [
   {vi:['Định hướng thiết kế','Phân tích hiện trạng, nhu cầu chủ đầu tư và mô hình kinh doanh để chốt concept, phong cách và moodboard.'], en:['Design direction','Site analysis, brief and business model distilled into a concept, style and moodboard.']},
@@ -571,7 +576,7 @@ const SERVICES = [
 ];
 const DIMS = {"tm-01.webp":[1400,872],"tm-02.webp":[1400,2100],"tm-03.webp":[1400,1474],"tm-04.webp":[1400,1739],"tm-05.webp":[1400,2100],"tm-06.webp":[1400,1015],"tm-07.webp":[1400,1361],"tm-08.webp":[1400,840],"tm-09.webp":[1400,840],"tm-10.webp":[1400,934],"tm-11.webp":[1400,1868],"tm-12.webp":[1400,1903],"tm-13.webp":[1400,934],"tm-14.webp":[1400,584],"tm-15.webp":[1400,934],"tm-16.webp":[1400,700],"tm-17.webp":[1400,747],"tm-18.webp":[1400,1050],"tm-19.webp":[1400,1556],"tm-20.webp":[790,1000],"tm-21.webp":[1400,677],"tm-22.webp":[1400,942],"tm-23.webp":[1400,1050],"tm-24.webp":[1400,662],"tm-25.webp":[1400,1867],"tm-26.webp":[1400,989],"tm-27.webp":[1400,989],"tm-28.webp":[1400,1400],"tm-29.webp":[1400,1680],"tm-30.webp":[1400,789],"tm-31.webp":[1400,882],"tm-32.webp":[1400,1818],"tm-33.webp":[1400,1628],"tm-34.webp":[1400,700],"tm-35.webp":[1400,788],"tm-36.jpg":[1200,781],"tm-37.webp":[1400,788],"tm-38.webp":[1400,788],"tm-39.jpg":[1200,781],"tm-40.webp":[1200,901],"tm-41.jpg":[1200,800],"tm-42.jpg":[1200,532],"tm-43.webp":[1400,933],"tm-44.webp":[1400,788],"tm-45.webp":[1400,788],"tm-46.webp":[1400,911],"tm-47.webp":[1400,788],"tm-48.webp":[1400,934],"tm-49.webp":[1400,1400],"tm-50.webp":[1400,1273],"tm-51.webp":[1400,1270],"tm-52.webp":[1400,2208],"tm-53.webp":[1400,1750],"tm-54.jpg":[1200,847],"tm-55.webp":[1400,2115],"tm-56.webp":[1400,991],"tm-57.webp":[1400,1740],"tm-58.webp":[1400,1896],"tm-59.webp":[1400,1400],"tm-60.webp":[1400,991],"tm-61.webp":[1400,788],"tm-62.webp":[1400,788],"tm-63.webp":[1400,788],"in-01.webp":[1400,933],"in-02.webp":[1400,1750],"in-03.webp":[1400,1750],"in-04.webp":[1400,1750],"in-05.webp":[1400,1050],"in-06.webp":[1400,1050],"in-07.webp":[1400,1736],"in-08.webp":[1400,1166],"in-09.webp":[1400,1166],"in-10.webp":[1400,1166],"in-11.webp":[1000,667],"in-12.webp":[1008,982],"in-13.webp":[973,984],"in-14.webp":[1008,983],"in-15.webp":[975,984]};
 const wh = src => { const d = DIMS[src.split('/').pop()] || [4,3]; return `width="${d[0]}" height="${d[1]}" style="aspect-ratio:${d[0]}/${d[1]}"`; };
-const CLIENTS = ['Highlands Coffee','Arashiyama','Minh Tâm Restaurant','Mako','Mr. Danh Coffee','Bean Garden','Vạn Phát Coffee','Berry Kids Cafe','Lẩu Bò Nhà Gỗ','Việt Nhật Coffee','MVH Coffee','Dè Cube Coffee'];
+const CLIENTS = PROJECTS.map(p=>p.name);
 
 /* ================= HELPERS ================= */
 let LANG = 'vi';
@@ -597,7 +602,7 @@ function renderMosaic(){
 }
 let curFilter = 'all';
 function renderFilters(){
-  const cats = ['all','restaurant','housing','arch'];
+  const cats = ['all','highrise','office','hotel','interior','housing'];
   $('#filters').innerHTML = cats.map(c=>{
     const n = c==='all' ? PROJECTS.length : PROJECTS.filter(p=>p.cat===c).length;
     const label = c==='all' ? (LANG==='vi'?'Tất cả':'All') : t(CAT[c]);
@@ -609,8 +614,6 @@ function renderList(){
       <span class="label muted">${String(i+1).padStart(2,'0')}</span>
       <span class="nm">${p.name}</span>
       <span class="sm cat">${t(CAT[p.cat])}</span>
-      <span class="sm loc${p.loc?'':' empty'}">${p.loc||'—'}</span>
-      <span class="sm area${p.area?'':' empty'}">${p.area?p.area+' m²':'—'}</span>
       <span class="ar">→</span>
     </div>`).join('');
   const n = PROJECTS.filter(p=>curFilter==='all'||p.cat===curFilter).length;
