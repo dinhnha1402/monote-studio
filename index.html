@@ -391,7 +391,7 @@ section{position:relative}
 <section class="works" id="works">
   <div class="sh rv">
     <h2 data-en="Selected <em>works</em>">Dự án <em>tiêu biểu</em></h2>
-    <div class="side label muted"><span class="hide-s">2020 — 2026</span><span>(06)</span></div>
+    <div class="side label muted"><span class="hide-s">2020 — 2026</span><span>(05)</span></div>
   </div>
   <div class="mosaic" id="mosaic"></div>
 </section>
@@ -435,7 +435,7 @@ section{position:relative}
 <section class="interior" id="interior">
   <div class="sh rv">
     <h2 data-en="Interior <em>design</em>">Thiết kế <em>nội thất</em></h2>
-    <div class="side label muted"><span>3ds Max · Corona</span><span>(15)</span></div>
+    <div class="side label muted"><span>3ds Max · Corona</span><span>(14)</span></div>
   </div>
   <div class="intro rv">
     <p class="label muted" data-en="(Residential interiors)">(Nội thất nhà ở)</p>
@@ -453,7 +453,7 @@ section{position:relative}
 <section class="viz" id="viz">
   <div class="sh rv">
     <h2 data-en="Architectural <em>visualization</em>">Diễn họa <em>kiến trúc</em></h2>
-    <div class="side label muted"><span class="hide-s" data-en="Domestic & international">Trong & ngoài nước</span><span>(62)</span></div>
+    <div class="side label muted"><span class="hide-s" data-en="Domestic & international">Trong & ngoài nước</span><span>(57)</span></div>
   </div>
   <div class="intro rv" style="margin-bottom:clamp(30px,4vw,56px)">
     <p class="label muted" data-en="(Our team's projects)">(Dự án của đội ngũ)</p>
@@ -479,7 +479,7 @@ section{position:relative}
     <div class="side label muted"><span>Monoté</span></div>
   </div>
   <div class="sgrid">
-    <div class="ri rv"><img src="assets/img/fnb/p17-3.webp" alt="MVH Coffee" loading="lazy"></div>
+    <div class="ri rv"><img src="assets/img/fnb/p25-3.webp" alt="Villa Trần Ngọc Diện" loading="lazy"></div>
     <div>
       <blockquote class="rv" data-en="“Every project — residential, F&B or artistic — is a rare chance to learn. We want each concept, each function and each detail to reach <em>the most complete version</em> of itself.”">“Mỗi dự án — dân dụng, F&B hay nghệ thuật — là một cơ hội quý để học hỏi. Chúng tôi mong từng khái niệm, công năng và chi tiết đều chạm tới <em>sự hoàn thiện nhất</em> có thể.”</blockquote>
       <div class="sig rv"><b>Monoté Studio</b></div>
@@ -536,45 +536,31 @@ const CAT = {
   housing:{vi:'Nhà ở',en:'Residential'}, arch:{vi:'Kiến trúc',en:'Architecture'}
 };
 const PROJECTS = [
-  {id:'bean', cat:'cafe', name:'Bean Garden', loc:'Hòn Đất, Kiên Giang', area:'1.000+', scope:'full',
-   desc:{vi:'Dự án kinh doanh kết hợp nhà ở của gia chủ, diện tích hơn 1.000 m²: quán cà phê, ăn uống ngoài sân vườn và khu vui chơi dành riêng cho trẻ em — tất cả mang phong cách đậm nét Á Đông.',
-         en:'A hospitality-meets-home project on over 1,000 m²: a café, garden dining and a dedicated kids’ play area, all wrapped in a distinctly East-Asian character.'},
-   imgs:A(['p25-0','p25-1','p25-2','p25-3','p26-0','p26-1','p26-2','p27-0','p27-1','p28-0','p28-1','p29-0','p29-1','p29-2'])},
-  {id:'tc', cat:'cafe', name:'TC Coffee', loc:'', area:'', scope:'dir',
-   desc:{vi:'Cải tạo một căn nhà cho thuê thành quán cà phê phòng kính hiện đại, mang hơi hướng Tây Âu.',
-         en:'Turning a rental house into a modern glass-box café with a European mood.'},
-   imgs:A(['p33-0','p31-0','p32-0','p30-0'])},
-  {id:'arashiyama2', cat:'restaurant', name:'Arashiyama Japanese Restaurant', loc:'Kiên Giang', area:'2.000', scope:'facade', imgs:F('06')},
+  {id:'arashiyama2', cat:'restaurant', name:'Arashiyama Japanese Restaurant', loc:'Kiên Giang', area:'2.000', scope:'facade', imgs:F('06',[3,1,2])},
   {id:'laubo', cat:'restaurant', name:'Lẩu Bò Nhà Gỗ', loc:'Quận 7 & Bình Tân, TP.HCM', area:'400 – 500', scope:'facade', imgs:F('08',[0])},
   {id:'minhtam', cat:'restaurant', name:'Minh Tâm Restaurant', loc:'Kiên Giang', area:'850', scope:'facade', imgs:F('09',[1,3,2,0])},
   {id:'mako', cat:'restaurant', name:'Mako Japanese Restaurant', loc:'Bình Tân, TP.HCM', area:'650', scope:'facade', imgs:F('10',[0])},
-  {id:'hl1', cat:'cafe', name:'Highlands Coffee — 2B Phổ Quang', loc:'Tân Bình, TP.HCM', area:'350', scope:'dir', imgs:F('13',[1,0,2,3])},
-  {id:'hl2', cat:'cafe', name:'Highlands Coffee — Ecolake View', loc:'Hà Nội', area:'80', scope:'dir', imgs:F('14',[1,2,3,0])},
-  {id:'berry', cat:'cafe', name:'Berry Kids Cafe', loc:'Kiên Giang', area:'600', scope:'facade', imgs:F('15',[2])},
-  {id:'vanphat', cat:'cafe', name:'Vạn Phát Coffee', loc:'Cần Thơ', area:'350', scope:'dir', imgs:F('16',[2])},
-  {id:'mvh', cat:'cafe', name:'MVH Coffee', loc:'Thủ Đức, TP.HCM', area:'90', scope:'dir', imgs:F('17',[3,1,2,0])},
-  {id:'decube', cat:'cafe', name:'Dè Cube Coffee', loc:'Biên Hòa, Đồng Nai', area:'80', scope:'dir', imgs:F('18',[0,1,3,2])},
-  {id:'vietnhat', cat:'cafe', name:'Việt Nhật Coffee', loc:'Biên Hòa, Đồng Nai', area:'100', scope:'dir', imgs:F('19',[1,2,3,0])},
-  {id:'an', cat:'cafe', name:'An Coffee', loc:'Bình Dương', area:'150', scope:'dir', imgs:F('20',[1,2,3])},
-  {id:'mrdanh', cat:'cafe', name:'Mr. Danh Coffee', loc:'TP. Thủ Đức, TP.HCM', area:'200', scope:'dir', imgs:F('21',[1,2,3,0])},
+  {id:'bean', cat:'housing', name:'Bean Garden — Nhà ở', loc:'Hòn Đất, Kiên Giang', area:'', scope:'full',
+   desc:{vi:'Không gian sống của gia chủ trong dự án Bean Garden: phòng sinh hoạt, phòng ngủ và phòng tắm với gỗ trầm, tường sáng và ánh sáng hắt ấm.',
+         en:'The owner’s living quarters within the Bean Garden project: living room, bedroom and bathroom in dark timber, pale walls and warm indirect light.'},
+   imgs:A(['p29-1','p28-0','p28-1','p29-0','p29-2'])},
   {id:'villa', cat:'housing', name:'Villa Trần Ngọc Diện, Thảo Điền', loc:'Thảo Điền, TP.HCM', area:'56', scope:'dir',
    desc:{vi:'Bếp, phòng ăn và phòng ngủ cho một biệt thự ở Thảo Điền — tông gỗ sáng, gạch hoa và mái vòm mềm mại.',en:'Kitchen, dining room and bedroom for a Thao Dien villa — light timber, patterned tiles and soft arches.'},
-   imgs:[...F('26',[1,0,2,3]),...F('25'),...F('27')]},
+   imgs:[...F('26',[1,0,2]),...F('25'),...F('27',[2,1,3])]},
   {id:'nhavuon', cat:'arch', name:'Nhà vườn Quảng Ngãi', loc:'Quảng Ngãi', area:'', scope:'full',
    desc:{vi:'Nhà vườn nghỉ dưỡng để gia chủ về thăm gia đình, vừa nghỉ ngơi vừa tiếp khách. Concept giản dị, hiện đại, gần gũi thiên nhiên — cảm hứng từ kiến trúc Nhật Bản, hòa cùng ngôi nhà hiện hữu.',
          en:'A garden retreat for the owners’ visits home — a place to rest and to host. A simple, modern concept close to nature, inspired by Japanese architecture and in tune with the existing house.'},
-   imgs:A(['nv-op1','nv-op3','nv-cover'])}
+   imgs:A(['nv-op1','nv-op3'])}
 ];
 const FEATURED = [
-  {id:'bean', cls:'c-a', cover:'assets/img/arch/p25-0.webp'},
+  {id:'minhtam', cls:'c-a', cover:'assets/img/fnb/p09-1.webp'},
   {id:'arashiyama2', cls:'c-b', cover:'assets/img/fnb/p06-3.webp'},
-  {id:'tc', cls:'c-c', cover:'assets/img/arch/p33-0.webp'},
+  {id:'bean', cls:'c-c', cover:'assets/img/arch/p29-1.webp'},
   {id:'villa', cls:'c-d', cover:'assets/img/fnb/p26-1.webp'},
-  {id:'mrdanh', cls:'c-e', cover:'assets/img/fnb/p21-1.webp'},
-  {id:'minhtam', cls:'c-f', cover:'assets/img/fnb/p09-1.webp'}
+  {id:'mako', cls:'c-e', cover:'assets/img/fnb/p10-0.webp'}
 ];
-const INTERIOR = Array.from({length:15},(_,i)=>`assets/img/interior/in-${String(i+1).padStart(2,'0')}.webp`);
-const VIZ = Array.from({length:63},(_,i)=>i+1).filter(n=>n!==39).map(n=>{
+const INTERIOR = Array.from({length:15},(_,i)=>i+1).filter(n=>n!==2).map(n=>`assets/img/interior/in-${String(n).padStart(2,'0')}.webp`);
+const VIZ = Array.from({length:63},(_,i)=>i+1).filter(n=>![6,11,26,39,47,60].includes(n)).map(n=>{
   const s=String(n).padStart(2,'0'); return `assets/img/team/tm-${s}.${[36,41,42,54].includes(n)?'jpg':'webp'}`;});
 const SERVICES = [
   {vi:['Định hướng thiết kế','Phân tích hiện trạng, nhu cầu chủ đầu tư và mô hình kinh doanh để chốt concept, phong cách và moodboard.'], en:['Design direction','Site analysis, brief and business model distilled into a concept, style and moodboard.']},
@@ -611,7 +597,7 @@ function renderMosaic(){
 }
 let curFilter = 'all';
 function renderFilters(){
-  const cats = ['all','restaurant','cafe','housing','arch'];
+  const cats = ['all','restaurant','housing','arch'];
   $('#filters').innerHTML = cats.map(c=>{
     const n = c==='all' ? PROJECTS.length : PROJECTS.filter(p=>p.cat===c).length;
     const label = c==='all' ? (LANG==='vi'?'Tất cả':'All') : t(CAT[c]);
