@@ -116,9 +116,11 @@ section{position:relative}
 
 /* ---------- selected works ---------- */
 .works{padding:clamp(80px,12vw,170px) var(--pad) clamp(60px,8vw,120px)}
-.mosaic{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(14px,2vw,28px);row-gap:clamp(56px,8vw,120px)}
+.mosaic{display:flex;flex-direction:column;gap:clamp(48px,5.5vw,88px)}
+.mrow{display:flex;gap:clamp(14px,2vw,28px);align-items:flex-start}
+.mrow .card{flex:var(--r) 1 0;min-width:0}
 .card{cursor:pointer}
-.card .ri{aspect-ratio:var(--ar,4/3)}
+.card .ri{aspect-ratio:var(--r)}
 .card .ri img{transition:transform 1.6s var(--ease),opacity .8s,filter .6s}
 .card:hover .ri.in img{transform:scale(1.035)}
 .card .cap{display:flex;justify-content:space-between;gap:16px;margin-top:16px;align-items:flex-start}
@@ -127,13 +129,6 @@ section{position:relative}
 .card .cap .m{color:var(--mute);font-size:13px;margin-top:4px}
 .card .arrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;opacity:.0;transform:translateX(-8px);transition:.5s var(--ease)}
 .card:hover .arrow{opacity:1;transform:none}
-.c-a{grid-column:1/-1;--ar:16/9}
-.c-a img{object-position:50% 25%}
-.c-b{grid-column:1/8;--ar:4/3}
-.c-c{grid-column:9/-1;--ar:4/5;margin-top:clamp(40px,10vw,160px)}
-.c-d{grid-column:1/6;--ar:4/5}
-.c-e{grid-column:7/-1;--ar:4/3;margin-top:clamp(60px,12vw,200px)}
-.c-f{grid-column:3/11;--ar:16/9}
 
 /* ---------- index ---------- */
 .index{padding:clamp(60px,9vw,130px) var(--pad)}
@@ -281,9 +276,9 @@ section{position:relative}
   .statement .k,.intro,.sgrid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .stats div{padding-bottom:20px}
-  .mosaic{row-gap:56px}
-  .c-a,.c-b,.c-c,.c-d,.c-e,.c-f{grid-column:1/-1;margin-top:0}
-  .c-a{--ar:4/3}
+  .mosaic{gap:44px}
+  .mrow{flex-direction:column;gap:44px}
+  .mrow .card{flex:none;width:100%}
   .ihead{display:none}
   .irow{grid-template-columns:36px 1fr 28px;row-gap:2px}
   .irow .loc,.irow .area{grid-column:2;font-size:13px}
@@ -380,7 +375,7 @@ section{position:relative}
   </div>
   <div class="stats">
     <div class="rv"><b data-n="12">0<sup></sup></b><span class="label muted" data-en="Selected projects">Dự án trong danh mục</span></div>
-    <div class="rv"><b data-n="89">0<sup></sup></b><span class="label muted" data-en="Images on view">Hình ảnh trưng bày</span></div>
+    <div class="rv"><b data-n="88">0<sup></sup></b><span class="label muted" data-en="Images on view">Hình ảnh trưng bày</span></div>
     <div class="rv"><b data-n="3">0<sup></sup></b><span class="label muted" data-en="Films & showreel">Phim & showreel</span></div>
     <div class="rv"><b data-n="5">0<sup>+</sup></b><span class="label muted" data-en="Provinces & cities">Tỉnh thành</span></div>
   </div>
@@ -480,7 +475,7 @@ section{position:relative}
     <div class="side label muted"><span>Monoté</span></div>
   </div>
   <div class="sgrid">
-    <div class="ri rv"><img src="assets/img/fnb/p25-3.webp" alt="Villa Trần Ngọc Diện" loading="lazy"></div>
+    <div class="ri rv"><img src="assets/img/interior/in-07.webp" alt="Interior" loading="lazy"></div>
     <div>
       <blockquote class="rv" data-en="“Every project — high-rise, residential or interior — is a rare chance to learn. We want each concept, each function and each detail to reach <em>the most complete version</em> of itself.”">“Mỗi dự án — cao tầng, nhà ở hay nội thất — là một cơ hội quý để học hỏi. Chúng tôi mong từng khái niệm, công năng và chi tiết đều chạm tới <em>sự hoàn thiện nhất</em> có thể.”</blockquote>
       <div class="sig rv"><b>Monoté Studio</b></div>
@@ -540,7 +535,7 @@ const CAT = {
 const PROJECTS = [
   {id:'binhtan', cat:'highrise', name:'Chung cư cao tầng Bình Tân', loc:'', area:'', imgs:P('binhtan',1)},
   {id:'longhai', cat:'highrise', name:'Căn hộ dịch vụ Long Hải', loc:'', area:'', imgs:P('longhai',1)},
-  {id:'phohien', cat:'highrise', name:'Chung cư Phố Hiến', loc:'', area:'', imgs:P('phohien',2)},
+  {id:'phohien', cat:'highrise', name:'Chung cư Phố Hiến', loc:'', area:'', imgs:P('phohien',1)},
   {id:'diamond', cat:'highrise', name:'The Diamond BLVGravia', loc:'', area:'', imgs:P('diamond',1)},
   {id:'cmt8', cat:'office', name:'Văn phòng 241 Cách Mạng Tháng 8', loc:'', area:'', imgs:P('cmt8',1)},
   {id:'caothang', cat:'office', name:'Văn phòng 61 Cao Thắng', loc:'', area:'', imgs:P('caothang',1)},
@@ -557,12 +552,9 @@ const PROJECTS = [
    imgs:[...F('26',[1,0,2]),...F('25'),...F('27',[2,1,3])]}
 ];
 const FEATURED = [
-  {id:'binhtan', cls:'c-a', cover:'assets/img/proj/binhtan-1.webp'},
-  {id:'longhai', cls:'c-b', cover:'assets/img/proj/longhai-1.webp'},
-  {id:'phohien', cls:'c-c', cover:'assets/img/proj/phohien-1.webp'},
-  {id:'mockup', cls:'c-d', cover:'assets/img/proj/mockup-1.webp'},
-  {id:'diamond', cls:'c-e', cover:'assets/img/proj/diamond-1.webp'},
-  {id:'trungminh', cls:'c-f', cover:'assets/img/proj/trungminh-1.webp'}
+  [{id:'binhtan', r:1.4151, cover:'assets/img/proj/binhtan-1.webp'}, {id:'phohien', r:0.8191, cover:'assets/img/proj/phohien-1.webp'}],
+  [{id:'longhai', r:1.4154, cover:'assets/img/proj/longhai-1.webp'}, {id:'diamond', r:1.4144, cover:'assets/img/proj/diamond-1.webp'}],
+  [{id:'mockup', r:1.2484, cover:'assets/img/proj/mockup-1.webp'}, {id:'trungminh', r:1.4162, cover:'assets/img/proj/trungminh-1.webp'}]
 ];
 const INTERIOR = Array.from({length:15},(_,i)=>i+1).filter(n=>n!==2).map(n=>`assets/img/interior/in-${String(n).padStart(2,'0')}.webp`);
 const VIZ = [63,61,2,28,12,55,58,19,23,32,25,56,51,5,1,52,59,49,18,62,4,54,16,22,15,7,29,44,50,41,36,30,33,46,10,45,31,14,3,20,21,43,17,42,38,40].map(n=>{
@@ -591,14 +583,15 @@ function renderMarquee(){
   $('#mq').innerHTML = html; $('#mq2').innerHTML = html;
 }
 function renderMosaic(){
-  $('#mosaic').innerHTML = FEATURED.map((f,i)=>{
+  let n = 0;
+  $('#mosaic').innerHTML = FEATURED.map(row=>`<div class="mrow">${row.map(f=>{
     const p = byId(f.id);
-    return `<article class="card ${f.cls} rv" data-id="${p.id}">
+    return `<article class="card rv" data-id="${p.id}" style="--r:${f.r}">
       <div class="ri"><img src="${f.cover}" alt="${p.name}" loading="lazy" decoding="async"></div>
-      <div class="cap"><span class="n">${String(i+1).padStart(2,'0')}</span>
+      <div class="cap"><span class="n">${String(++n).padStart(2,'0')}</span>
         <div style="flex:1"><h3>${p.name}</h3><div class="m">${meta(p)}</div></div>
         <span class="arrow">${LANG==='vi'?'Xem dự án':'View project'} →</span></div>
-    </article>`;}).join('');
+    </article>`;}).join('')}</div>`).join('');
 }
 let curFilter = 'all';
 function renderFilters(){
