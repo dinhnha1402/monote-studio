@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monoté Studio — Architecture · Interior · Visualization</title>
-<meta name="description" content="Monoté Studio — kiến trúc, nội thất và diễn họa 3D. Cao tầng, căn hộ, nội thất và phim diễn họa kiến trúc.">
+<title>Inner Studio — Architecture · Interior · Visualization</title>
+<meta name="description" content="Inner Studio — kiến trúc, nội thất và diễn họa 3D. Cao tầng, căn hộ, nội thất và phim diễn họa kiến trúc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
@@ -237,7 +237,7 @@ section{position:relative}
 .cgrid a.big{font-family:var(--serif);font-size:clamp(22px,2.2vw,32px);display:inline-block;margin-top:8px;border-bottom:1px solid transparent;transition:border-color .3s}
 .cgrid a.big:hover{border-color:currentColor}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:clamp(70px,10vw,140px);color:var(--dmute)}
-.giant{font-family:var(--serif);font-weight:500;font-size:clamp(90px,27vw,460px);line-height:.8;letter-spacing:-.04em;margin-top:30px;color:#1d1b19;white-space:nowrap;user-select:none}
+.giant{font-family:var(--serif);font-weight:500;font-size:clamp(56px,18.5vw,340px);line-height:.9;letter-spacing:-.04em;margin-top:30px;color:#1d1b19;white-space:nowrap;user-select:none}
 .giant i{font-weight:300}
 
 /* ---------- viewer ---------- */
@@ -318,7 +318,7 @@ section{position:relative}
 <body>
 
 <div id="loader" aria-hidden="true">
-  <div class="mask">Monoté</div>
+  <div class="mask">Inner</div>
   <div class="count"><span id="pct">0</span> %</div>
   <div class="tag">Architecture · Interior · Visualization</div>
 </div>
@@ -329,7 +329,7 @@ section{position:relative}
     <a class="lk" href="#index" data-en="Index">Danh mục</a>
     <a class="lk" href="#reels">Showreel</a>
   </nav>
-  <a href="#top" class="logo">Monoté <i>Studio</i></a>
+  <a href="#top" class="logo">Inner <i>Studio</i></a>
   <div class="r label">
     <a class="lk" href="#studio">Studio</a>
     <a class="lk" href="#contact" data-en="Contact">Liên hệ</a>
@@ -478,13 +478,13 @@ section{position:relative}
 <section class="studio" id="studio">
   <div class="sh rv">
     <h2>Studio</h2>
-    <div class="side label muted"><span>Monoté</span></div>
+    <div class="side label muted"><span>Inner</span></div>
   </div>
   <div class="sgrid">
     <div class="ri rv"><img src="assets/img/interior/in-07.webp" alt="Interior" loading="lazy"></div>
     <div>
       <blockquote class="rv" data-en="“Every project — high-rise, residential or interior — is a rare chance to learn. We want each concept, each function and each detail to reach <em>the most complete version</em> of itself.”">“Mỗi dự án — cao tầng, nhà ở hay nội thất — là một cơ hội quý để học hỏi. Chúng tôi mong từng khái niệm, công năng và chi tiết đều chạm tới <em>sự hoàn thiện nhất</em> có thể.”</blockquote>
-      <div class="sig rv"><b>Monoté Studio</b></div>
+      <div class="sig rv"><b>Inner Studio</b></div>
       <div class="facts rv">
         <div><div class="label" data-en="Disciplines">Lĩnh vực</div><div data-en="Architecture, high-rise & residential, interior, landscape, 3D visualization & animation">Kiến trúc, cao tầng & nhà ở, nội thất, cảnh quan, diễn họa & phim 3D</div></div>
         <div><div class="label" data-en="Approach">Triết lý</div><div data-en="Human-first, quiet, close to nature">Vị nhân sinh, tinh giản, gần gũi thiên nhiên</div></div>
@@ -499,8 +499,8 @@ section{position:relative}
 <section class="contact dark" id="contact">
   <p class="label muted rv" style="margin-bottom:28px" data-en="(Start a project)">(Bắt đầu dự án)</p>
   <h2 class="rv" data-en="Let’s shape your <em>next space.</em>">Cùng tạo nên <em>không gian tiếp theo.</em></h2>
-  <div class="foot label"><span>© 2026 Monoté Studio</span><span data-en="Architecture · Interior · Visualization">Kiến trúc · Nội thất · Diễn họa</span><a href="#top" data-en="Back to top ↑">Lên đầu trang ↑</a></div>
-  <div class="giant" aria-hidden="true">Monoté</div>
+  <div class="foot label"><span>© 2026 Inner Studio</span><span data-en="Architecture · Interior · Visualization">Kiến trúc · Nội thất · Diễn họa</span><a href="#top" data-en="Back to top ↑">Lên đầu trang ↑</a></div>
+  <div class="giant" aria-hidden="true">Inner <i>Studio</i></div>
 </section>
 
 <!-- VIEWER -->
@@ -721,9 +721,9 @@ document.addEventListener('click', e=>{
   if(f){ curFilter = f.dataset.f; renderFilters(); renderList(); return; }
   const vid = e.target.closest('[data-video]'); if(vid){ openVideo(vid.dataset.video); return; }
   const fig = e.target.closest('#masonry figure');
-  if(fig){ openViewer(VIZ, +fig.dataset.i, LANG==='vi'?'Diễn họa kiến trúc':'Architectural visualization', 'Monoté Studio · 3ds Max · Corona', ''); return; }
+  if(fig){ openViewer(VIZ, +fig.dataset.i, LANG==='vi'?'Diễn họa kiến trúc':'Architectural visualization', 'Inner Studio · 3ds Max · Corona', ''); return; }
   const sf = e.target.closest('#strip figure');
-  if(sf && !stripMoved){ openViewer(INTERIOR, +sf.dataset.i, LANG==='vi'?'Thiết kế nội thất':'Interior design', 'Monoté Studio · 3ds Max · Corona', ''); return; }
+  if(sf && !stripMoved){ openViewer(INTERIOR, +sf.dataset.i, LANG==='vi'?'Thiết kế nội thất':'Interior design', 'Inner Studio · 3ds Max · Corona', ''); return; }
   const th = e.target.closest('#vThumbs button'); if(th){ showV(+th.dataset.k); return; }
   const lb = e.target.closest('.lang button'); if(lb){ setLang(lb.dataset.l); return; }
 });
